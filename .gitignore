@@ -1,0 +1,95 @@
+# Laravel GitIgnore
+
+# Arquivos de ambiente (MANTENHA PRIVADO!)
+.env
+.env.*.local
+.env.local
+.env.*.backup
+
+# Logs (MANTENHA PRIVADO!)
+storage/logs/*
+!storage/logs/.gitkeep
+
+# Framework cache (MANTENHA PRIVADO!)
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+!storage/framework/cache/.gitkeep
+!storage/framework/sessions/.gitkeep
+!storage/framework/views/.gitkeep
+
+# Arquivos de upload (MANTENHA PRIVADO!)
+storage/app/*
+!storage/app/.gitkeep
+storage/app/public/*
+!storage/app/public/.gitkeep
+
+# Dependências (NÃO SUBIR)
+/vendor/
+/node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build e compilação (NÃO SUBIR)
+/public/hot
+/public/storage
+/public/build
+
+# Arquivos temporários (NÃO SUBIR)
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# IDE e editores (NÃO SUBIR)
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Certificados SSL (MANTENHA PRIVADO!)
+*.pem
+*.key
+*.crt
+
+# Arquivos de backup (MANTENHA PRIVADO!)
+*.backup
+*.bak
+
+# Arquivos de configuração local (MANTENHA PRIVADO!)
+docker-compose.override.yml
+.env.local
+.env.production
+
+# Test coverage (NÃO SUBIR)
+build/
+coverage/
+
+# PHPUnit (NÃO SUBIR)
+.phpunit.result.cache
+
+# Laravel specific (NÃO SUBIR)
+.phpunit.cache
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+
+# Runtime (NÃO SUBIR)
+bootstrap/cache/config.php
+bootstrap/cache/events.php
+bootstrap/cache/routes.php
+bootstrap/cache/packages.php
+bootstrap/cache/services.php
+
+# Configurações de banco específicas (MANTENHA PRIVADO!)
+database/database.sqlite
+
+# Arquivos de lock (PODE SUBIR, mas avaliar)
+composer.lock
+package-lock.json
+
+# Docker específico local (MANTENHA PRIVADO!)
+.dockerignore

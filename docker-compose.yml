@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: multi_gateway_api
+    restart: unless-stopped
+    working_dir: /var/www/
+    volumes:
+      - ./:/var/www
+    networks:
+      - multi_gateway
+    depends_on:
+      - mysql
+      - gateway-mock
+
+  mysql:
+    image: mysql:8.0
+    container_name: multi_gateway_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: multi_gateway_payments
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_PASSWORD: secret
+      MYSQL_USER: root
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - multi_gateway
+
+  gateway-mock:
+    image: matheusprotzen/gateways-mock
+    container_name: gateway_mock
+    restart: unless-stopped
+    environment:
+      - REMOVE_AUTH=true
+    ports:
+      - "3001:3001"
+      - "3002:3002"
+    networks:
+      - multi_gateway
+
+  nginx:
+    image: nginx:alpine
+    container_name: multi_gateway_nginx
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - multi_gateway
+    depends_on:
+      - app
+
+networks:
+  multi_gateway:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
